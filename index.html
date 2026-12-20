@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How is your company using Generative AI?</title>
+  <meta name="description" content="AI maturity self assessment for an MSc thesis at FHNW School of Business on Generative AI in Swiss SMEs.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Section 1: header -->
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">MSc Thesis &middot; FHNW School of Business</p>
+      <h1>How is your company using Generative AI?</h1>
+      <p class="lead">Many employees already use tools like ChatGPT or Copilot at work, but often each on their own. This study, part of an MSc thesis at FHNW School of Business, explores how Swiss SMEs can turn this everyday use into shared work routines that create real business value. The assessment takes about 5 minutes. There are no right or wrong answers: please describe the situation as it is today.</p>
+      <a href="#assessment" class="btn btn-primary" id="start-btn">Start the assessment</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 2: What is AI maturity? -->
+    <section class="section" id="about-maturity">
+      <div class="container">
+        <h2>What is AI maturity?</h2>
+        <p>AI maturity describes how far a company has built the conditions for using AI in a governed and integrated way. It is not about how much AI is used or how advanced the technology is, but about the conditions around it: clear goals, skilled people, rules, suitable tools and documented processes. A company can be advanced in one area and just starting in another. That is why the assessment looks at five dimensions separately and shows a profile instead of a single score.</p>
+
+        <h3>The five dimensions</h3>
+        <div class="cards">
+          <article class="card">
+            <h4>Strategy and leadership</h4>
+            <p>whether management sets goals and provides time or budget for GenAI.</p>
+          </article>
+          <article class="card">
+            <h4>People and skills</h4>
+            <p>whether employees can use GenAI well and support each other.</p>
+          </article>
+          <article class="card">
+            <h4>Governance</h4>
+            <p>whether rules exist for tools, data and checking of outputs.</p>
+          </article>
+          <article class="card">
+            <h4>Technology and data</h4>
+            <p>which tools are used and how they connect to company information.</p>
+          </article>
+          <article class="card">
+            <h4>Processes and measurement</h4>
+            <p>whether work processes are documented and the effects of GenAI are reviewed.</p>
+          </article>
+        </div>
+
+        <h3>What the levels mean</h3>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">0</span>
+            <div><strong>None</strong><p>The topic has not been addressed yet. Nothing exists in this area.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-num">1</span>
+            <div><strong>Initial</strong><p>Something happens, but individually and informally. It depends on single people, and nothing is agreed or written down.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div><strong>Defined</strong><p>The company has made it explicit. Goals are stated, rules are written, a contact person is named or tools are approved, and this applies to everyone, not only to individuals.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div><strong>Integrated</strong><p>It is part of everyday operations. It is maintained, reviewed regularly and built into planning, processes or onboarding, so it works independently of any single person.</p></div>
+          </li>
+        </ol>
+        <p class="note"><strong>Note:</strong> Level 3 is not the goal for every company. For many SMEs, level 2 in all dimensions is already a strong position.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: the form -->
+    <section class="section section-grey" id="assessment">
+      <div class="container">
+        <form id="assessment-form" novalidate>
+
+          <!-- Honeypot: hidden from people, bots tend to fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Part A -->
+          <fieldset class="part">
+            <legend class="part-title">Part A, About you</legend>
+
+            <div class="question" data-q="company_name">
+              <label class="q-label" for="company_name">A1. Company name</label>
+              <input type="text" id="company_name" name="company_name" maxlength="200" autocomplete="organization" required>
+            </div>
+
+            <fieldset class="question" data-q="role">
+              <legend class="q-label">A2. Your role</legend>
+              <label class="option"><input type="radio" name="role" value="Owner or managing director" required> Owner or managing director</label>
+              <label class="option"><input type="radio" name="role" value="Manager or team lead"> Manager or team lead</label>
+              <label class="option"><input type="radio" name="role" value="Employee"> Employee</label>
+            </fieldset>
+
+            <fieldset class="question" data-q="company_size">
+              <legend class="q-label">A3. Company size</legend>
+              <label class="option"><input type="radio" name="company_size" value="1 to 9 employees" required> 1 to 9 employees</label>
+              <label class="option"><input type="radio" name="company_size" value="10 to 49 employees"> 10 to 49 employees</label>
+              <label class="option"><input type="radio" name="company_size" value="50 to 249 employees"> 50 to 249 employees</label>
+            </fieldset>
+
+            <fieldset class="question" data-q="industry">
+              <legend class="q-label">A4. Industry</legend>
+              <label class="option"><input type="radio" name="industry" value="Manufacturing" required> Manufacturing</label>
+              <label class="option"><input type="radio" name="industry" value="Construction"> Construction</label>
+              <label class="option"><input type="radio" name="industry" value="Wholesale and retail trade"> Wholesale and retail trade</label>
+              <label class="option"><input type="radio" name="industry" value="IT and communication"> IT and communication</label>
+              <label class="option"><input type="radio" name="industry" value="Professional services (consulting, legal, accounting)"> Professional services (consulting, legal, accounting)</label>
+              <label class="option"><input type="radio" name="industry" value="Finance and insurance"> Finance and insurance</label>
+              <label class="option"><input type="radio" name="industry" value="Health and social services"> Health and social services</label>
+              <label class="option"><input type="radio" name="industry" value="Hospitality and tourism"> Hospitality and tourism</label>
+              <label class="option"><input type="radio" name="industry" value="Transport and logistics"> Transport and logistics</label>
+              <label class="option"><input type="radio" name="industry" value="Other"> Other</label>
+              <input type="text" id="industry_other" name="industry_other" class="other-input" maxlength="200" aria-label="Other industry" hidden>
+            </fieldset>
+
+            <fieldset class="question" data-q="use_frequency">
+              <legend class="q-label">A5. How often do you personally use GenAI for work?</legend>
+              <label class="option"><input type="radio" name="use_frequency" value="Never" required> Never</label>
+              <label class="option"><input type="radio" name="use_frequency" value="Occasionally"> Occasionally</label>
+              <label class="option"><input type="radio" name="use_frequency" value="Weekly"> Weekly</label>
+              <label class="option"><input type="radio" name="use_frequency" value="Daily"> Daily</label>
+            </fieldset>
+
+            <fieldset class="question" data-q="tasks">
+              <legend class="q-label">A6. For which tasks do you use GenAI most? <span class="optional">(optional)</span></legend>
+              <input type="text" name="task_1" maxlength="150" aria-label="Task 1">
+              <input type="text" name="task_2" maxlength="150" aria-label="Task 2">
+              <input type="text" name="task_3" maxlength="150" aria-label="Task 3">
+              <p class="hint">Please do not enter confidential information.</p>
+            </fieldset>
+          </fieldset>
+
+          <!-- Part B (questions are rendered by script.js from one definition) -->
+          <fieldset class="part">
+            <legend class="part-title">Part B, AI maturity</legend>
+            <p class="instruction">For each question, choose the description that best fits your company today. If you are not sure, choose I don't know.</p>
+            <div id="part-b"></div>
+          </fieldset>
+
+          <!-- Consent and submit -->
+          <div class="question consent" data-q="consent">
+            <label class="option consent-option">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>I agree that my answers are used for this master's thesis. Company names are replaced by codes before analysis and are never published. Results are reported only in anonymised and aggregated form.</span>
+            </label>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden>Please answer all required questions (marked in red).</p>
+          <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">See my result</button>
+        </form>
+
+        <!-- Section 4: result (replaces the form after submission) -->
+        <div id="result" hidden>
+          <h2>Your AI maturity profile</h2>
+          <div class="save-error" id="save-error" role="alert" hidden>
+            <p>Unfortunately, your answers could not be saved. Please try again, or contact me at <a href="mailto:kateryna.shevelieva@students.fhnw.ch">kateryna.shevelieva@students.fhnw.ch</a>.</p>
+            <button type="button" class="btn btn-secondary" id="retry-btn">Try again</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="radar" aria-label="Radar chart of your AI maturity profile" role="img"></canvas>
+          </div>
+          <div id="result-list" class="result-list"></div>
+          <p class="thanks">Thank you for taking part. Your answers have been saved and will be discussed in our interview. This profile reflects your personal view; other people in your company may see it differently, and these differences are part of what this study explores.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Kateryna Shevelieva, MSc Business Information Systems, FHNW School of Business, Olten. Contact: <a href="mailto:kateryna.shevelieva@students.fhnw.ch">kateryna.shevelieva@students.fhnw.ch</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
