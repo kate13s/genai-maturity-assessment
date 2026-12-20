@@ -10,20 +10,26 @@ var SHEET_NAME = ''; // leave empty to use the first sheet (tab)
 var HEADERS = [
   'timestamp', 'company_name', 'role', 'company_size', 'industry', 'industry_other',
   'use_frequency', 'task_1', 'task_2', 'task_3',
-  'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10',
+  'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11',
   'score_strategy', 'score_people', 'score_governance', 'score_technology', 'score_processes',
   'dk_count', 'form_version'
 ];
 
-var QUESTIONS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10'];
+var QUESTIONS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11'];
 
-var DIMENSION_PAIRS = [
-  ['B1', 'B2'],  // strategy
-  ['B3', 'B4'],  // people
-  ['B5', 'B6'],  // governance
-  ['B7', 'B8'],  // technology
-  ['B9', 'B10']  // processes
+var DIMENSIONS = [
+  ['B1', 'B2', 'B3'],  // strategy and leadership
+  ['B4', 'B5'],        // people and skills
+  ['B6', 'B7'],        // governance
+  ['B8', 'B9'],        // technology and data
+  ['B10', 'B11']       // processes and measurement
 ];
+
+var FORM_VERSION = 'v2';
+
+// If the first tab still holds answers in the old column layout, new answers
+// go to this tab instead, so old and new columns are never mixed.
+var FALLBACK_SHEET_NAME = 'responses_v2';
 
 function doPost(e) {
   try {
@@ -50,8 +56,8 @@ function doPost(e) {
       }
     });
 
-    var scores = DIMENSION_PAIRS.map(function (pair) {
-      return dimensionScore(answers[pair[0]], answers[pair[1]]);
+    var scores = DIMENSIONS.map(function (ids) {
+      return dimensionScore(ids.map(function (q) { return answers[q]; }));
     });
 
     var row = [
@@ -69,14 +75,12 @@ function doPost(e) {
     QUESTIONS.forEach(function (q) { row.push(answers[q]); });
     scores.forEach(function (s) { row.push(s === null ? '' : s); });
     row.push(dkCount);
-    row.push(clean(data.form_version) || 'v1');
+    row.push(clean(data.form_version) || FORM_VERSION);
 
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
-      var sheet = getSheet();
-      ensureHeader(sheet);
-      sheet.appendRow(row);
+      getTargetSheet().appendRow(row);
     } finally {
       lock.releaseLock();
     }
@@ -88,17 +92,43 @@ function doPost(e) {
 }
 
 // Run this once from the Apps Script editor (select "setupSheet", press Run)
-// to create the header row right away. It changes nothing if the header exists.
+// to create or update the header row right away.
 function setupSheet() {
-  ensureHeader(getSheet());
+  getTargetSheet();
 }
 
-function ensureHeader(sheet) {
+// Returns the tab to write to, with the current header row in place:
+// - empty tab: writes the header
+// - header row only, but old columns: replaces it with the current header
+// - old columns AND answers below them: leaves that tab untouched and
+//   uses (or creates) the tab FALLBACK_SHEET_NAME
+function getTargetSheet() {
+  var sheet = getSheet();
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-    sheet.setFrozenRows(1);
+    writeHeader(sheet);
+    return sheet;
   }
+  if (headerMatches(sheet)) return sheet;
+  if (sheet.getLastRow() === 1) {
+    sheet.getRange(1, 1, 1, sheet.getLastColumn()).clearContent();
+    writeHeader(sheet);
+    return sheet;
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var fallback = ss.getSheetByName(FALLBACK_SHEET_NAME) || ss.insertSheet(FALLBACK_SHEET_NAME);
+  if (fallback.getLastRow() === 0) writeHeader(fallback);
+  return fallback;
+}
+
+function headerMatches(sheet) {
+  if (sheet.getLastColumn() !== HEADERS.length) return false;
+  var current = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+  return HEADERS.every(function (h, i) { return String(current[i]) === h; });
+}
+
+function writeHeader(sheet) {
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  sheet.setFrozenRows(1);
 }
 
 // Simple check that the web app is online (open the URL in a browser)
@@ -106,9 +136,9 @@ function doGet() {
   return respond({ status: 'online' });
 }
 
-// Average of the two answers, ignoring "dk"; null if both are "dk". One decimal.
-function dimensionScore(a, b) {
-  var vals = [a, b].filter(function (v) { return v !== 'dk'; });
+// Average of the dimension's answers, ignoring "dk"; null if all are "dk". One decimal.
+function dimensionScore(answers) {
+  var vals = answers.filter(function (v) { return v !== 'dk'; });
   if (vals.length === 0) return null;
   var sum = vals.reduce(function (s, v) { return s + v; }, 0);
   return Math.round((sum / vals.length) * 10) / 10;
@@ -144,8 +174,8 @@ function testSubmission() {
         company_name: 'TEST editor', role: 'Employee', company_size: '1 to 9 employees',
         industry: 'Other', industry_other: 'Test', use_frequency: 'Weekly',
         task_1: 'test', task_2: '', task_3: '',
-        B1: 2, B2: 1, B3: 'dk', B4: 3, B5: 'dk', B6: 'dk', B7: 0, B8: 1, B9: 2, B10: 2,
-        website: '', form_version: 'v1'
+        B1: 2, B2: 1, B3: 'dk', B4: 3, B5: 'dk', B6: 'dk', B7: 'dk', B8: 0, B9: 1, B10: 2, B11: 2,
+        website: '', form_version: FORM_VERSION
       })
     }
   };

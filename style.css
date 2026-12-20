@@ -177,6 +177,20 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   padding: 0;
 }
 .optional { font-weight: 400; color: var(--text-muted); }
+.q-text { margin: -2px 0 10px; }
+.part-note {
+  background: var(--bg-grey);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+.option-text { display: block; }
+.option-example {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
 
 input[type="text"] {
   display: block;
