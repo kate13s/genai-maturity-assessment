@@ -138,18 +138,23 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 .part {
   background: var(--bg);
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
   margin-bottom: 24px;
 }
+/* Part A / Part B title: full-width yellow bar across the top of the card */
 .part-title {
   font-size: 1.4rem;
   font-weight: 700;
-  padding: 0;
-  margin-bottom: 12px;
+  color: var(--text);
+  background: var(--yellow);
   float: left;       /* makes legend behave like a block heading */
-  width: 100%;
+  width: calc(100% + 48px);
+  margin: -24px -24px 20px;
+  padding: 16px 24px;
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 .part-title + * { clear: both; }
 
@@ -338,6 +343,12 @@ input[type="text"] {
   .hero { padding: 44px 0 40px; }
   .section { padding: 40px 0; }
   .part, #result { padding: 16px; }
+  .part-title {
+    width: calc(100% + 32px);
+    margin: -16px -16px 16px;
+    padding: 14px 16px;
+    font-size: 1.25rem;
+  }
   .container { padding: 0 14px; }
   .btn { width: 100%; text-align: center; }
 }
