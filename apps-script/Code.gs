@@ -74,10 +74,7 @@ function doPost(e) {
     lock.waitLock(20000);
     try {
       var sheet = getSheet();
-      if (sheet.getLastRow() === 0) {
-        sheet.appendRow(HEADERS);
-        sheet.setFrozenRows(1);
-      }
+      ensureHeader(sheet);
       sheet.appendRow(row);
     } finally {
       lock.releaseLock();
@@ -86,6 +83,20 @@ function doPost(e) {
     return respond({ status: 'ok' });
   } catch (err) {
     return respond({ status: 'error', message: String(err) });
+  }
+}
+
+// Run this once from the Apps Script editor (select "setupSheet", press Run)
+// to create the header row right away. It changes nothing if the header exists.
+function setupSheet() {
+  ensureHeader(getSheet());
+}
+
+function ensureHeader(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
   }
 }
 

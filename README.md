@@ -35,7 +35,7 @@ You only need to do this once. It takes about 10 minutes.
 1. Go to https://sheets.google.com and sign in with your Google account.
 2. Click **Blank spreadsheet** (the big "+").
 3. Give it a name at the top left, for example `GenAI maturity responses`.
-4. Leave the sheet empty. The script writes the header row itself with the first submission.
+4. Leave the sheet empty. The script writes the header row (Step 2, point 6, or automatically with the first submission).
 
 ### Step 2: Add the script
 
@@ -44,6 +44,7 @@ You only need to do this once. It takes about 10 minutes.
 3. Open [`apps-script/Code.gs`](apps-script/Code.gs) in this repository, click the **Copy raw file** button (two squares icon, top right of the code), and paste it into the editor.
 4. Click the **Save** icon (floppy disk) or press Cmd+S / Ctrl+S.
 5. At the top, click on "Untitled project" and rename it, for example `GenAI assessment`.
+6. Create the header row: in the toolbar above the code, choose **setupSheet** in the function list and click **Run**. The first time, Google asks for permission (see Step 3, point 5, for what to click). Afterwards, row 1 of your sheet shows the column names in bold.
 
 ### Step 3: Deploy as a web app
 
