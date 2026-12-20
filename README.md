@@ -78,7 +78,7 @@ Quick check: paste the URL into a new browser tab. You should see `{"status":"on
 ### Step 5: Test
 
 1. Open the live page and fill in the form once completely.
-2. Fill it in a second time and choose **I don't know** for a few questions (for example both B6 and B7, so that Governance shows as "not assessed").
+2. Fill it in a second time and choose **I don't know** for a few questions (for example both B5 and B6, so that Governance shows as "not assessed").
 3. Open the Google Sheet: there should be a header row and two new rows with the timestamp, the answers and the scores.
 4. Check the scores: each dimension is the average of its questions, ignoring "I don't know". If all are "I don't know", the score cell is empty. `dk_count` is the number of "I don't know" answers.
 5. **Delete the test rows** (right-click the row number > Delete row). Keep the header row.
@@ -93,26 +93,26 @@ The URL stays the same, so you do not need to change `script.js`.
 
 ## Sheet columns
 
-`timestamp, company_name, role, company_size, industry, industry_other, use_frequency, task_1, task_2, task_3, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, score_strategy, score_people, score_governance, score_technology, score_processes, dk_count, form_version`
+`timestamp, company_name, role, company_size, industry, industry_other, use_frequency, task_1, task_2, task_3, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, score_strategy, score_people, score_governance, score_technology, score_processes, dk_count, form_version`
 
-- B1 to B11: `0`, `1`, `2`, `3` or `dk` (I don't know)
+- B1 to B10: `0`, `1`, `2`, `3` or `dk` (I don't know)
 - Scores: calculated by the script on Google's side, one decimal, empty if not assessed
-- `form_version`: `v2` (11 questions in Part B; `v1` had 10)
+- `form_version`: `v2` (revised Section B; `v1` was the first draft of the questions, used only for testing)
 
 ## Scoring
 
 | Dimension | Questions |
 |---|---|
-| Strategy and leadership | B1, B2, B3 |
-| People and skills | B4, B5 |
-| Governance | B6, B7 |
-| Technology and data | B8, B9 |
-| Processes and measurement | B10, B11 |
+| Strategy and leadership | B1, B2 |
+| People and skills | B3, B4 |
+| Governance | B5, B6 |
+| Technology and data | B7, B8 |
+| Processes and measurement | B9, B10 |
 
 Dimension score = average of the dimension's answers, ignoring "I don't know", shown with one decimal. If all answers of a dimension are "I don't know", the dimension is "not assessed".
-Labels: 0 None, 1 Initial, 2 Defined, 3 Integrated; any score in between (for example 1.5, or 1.3 and 1.7 for the three Strategy questions) = "between [lower level] and [higher level]".
+Labels: 0 None, 1 Initial, 2 Defined, 3 Integrated; x.5 = "between [lower level] and [higher level]".
 
-If the sheet still has the old v1 header (10 questions) and no answers yet, the script replaces the header automatically. If it already holds answers in the old layout, new answers go to a new tab `responses_v2` instead, so old and new columns never mix.
+If the columns in the sheet's header row ever change and the sheet has no answers yet, the script replaces the header automatically. If it already holds answers in another layout, new answers go to a new tab `responses_v2` instead, so different columns never mix.
 
 ## Troubleshooting
 

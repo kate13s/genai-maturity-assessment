@@ -10,19 +10,19 @@ var SHEET_NAME = ''; // leave empty to use the first sheet (tab)
 var HEADERS = [
   'timestamp', 'company_name', 'role', 'company_size', 'industry', 'industry_other',
   'use_frequency', 'task_1', 'task_2', 'task_3',
-  'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11',
+  'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10',
   'score_strategy', 'score_people', 'score_governance', 'score_technology', 'score_processes',
   'dk_count', 'form_version'
 ];
 
-var QUESTIONS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11'];
+var QUESTIONS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10'];
 
 var DIMENSIONS = [
-  ['B1', 'B2', 'B3'],  // strategy and leadership
-  ['B4', 'B5'],        // people and skills
-  ['B6', 'B7'],        // governance
-  ['B8', 'B9'],        // technology and data
-  ['B10', 'B11']       // processes and measurement
+  ['B1', 'B2'],   // strategy and leadership
+  ['B3', 'B4'],   // people and skills
+  ['B5', 'B6'],   // governance
+  ['B7', 'B8'],   // technology and data
+  ['B9', 'B10']   // processes and measurement
 ];
 
 var FORM_VERSION = 'v2';
@@ -174,7 +174,7 @@ function testSubmission() {
         company_name: 'TEST editor', role: 'Employee', company_size: '1 to 9 employees',
         industry: 'Other', industry_other: 'Test', use_frequency: 'Weekly',
         task_1: 'test', task_2: '', task_3: '',
-        B1: 2, B2: 1, B3: 'dk', B4: 3, B5: 'dk', B6: 'dk', B7: 'dk', B8: 0, B9: 1, B10: 2, B11: 2,
+        B1: 2, B2: 1, B3: 'dk', B4: 3, B5: 'dk', B6: 'dk', B7: 0, B8: 1, B9: 2, B10: 2,
         website: '', form_version: FORM_VERSION
       })
     }

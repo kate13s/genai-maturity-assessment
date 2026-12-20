@@ -48,28 +48,6 @@ const DIMENSIONS = [
       },
       {
         "id": "B2",
-        "title": "Working time for GenAI",
-        "question": "Does the company give employees working time to explore and apply GenAI?",
-        "options": [
-          {
-            "text": "No working time is given for GenAI. Employees who explore GenAI do it in their free time or without the company knowing."
-          },
-          {
-            "text": "Employees may explore GenAI during work on their own initiative, but no time is formally given.",
-            "example": "Example: Management accepts that some employees try out GenAI tools during work, but nothing is planned."
-          },
-          {
-            "text": "Working time is given for specific GenAI activities.",
-            "example": "Example: Two days of working time for a pilot that tests GenAI for customer emails."
-          },
-          {
-            "text": "Working time for GenAI is planned on a regular basis.",
-            "example": "Example: Employees have agreed time each month to test new ways of using GenAI in their tasks."
-          }
-        ]
-      },
-      {
-        "id": "B3",
         "title": "Budget for GenAI tools",
         "question": "Does the company pay for GenAI subscriptions or usage (licences, tokens)?",
         "options": [
@@ -97,7 +75,7 @@ const DIMENSIONS = [
     "name": "People and skills",
     "questions": [
       {
-        "id": "B4",
+        "id": "B3",
         "title": "Training for GenAI",
         "question": "Does the company provide or pay for GenAI training for employees?",
         "options": [
@@ -119,7 +97,7 @@ const DIMENSIONS = [
         ]
       },
       {
-        "id": "B5",
+        "id": "B4",
         "title": "Support and sharing",
         "question": "How do employees get help and share experience with GenAI?",
         "options": [
@@ -147,7 +125,7 @@ const DIMENSIONS = [
     "name": "Governance",
     "questions": [
       {
-        "id": "B6",
+        "id": "B5",
         "title": "Rules for GenAI use",
         "question": "Are there rules for how GenAI may be used in the company?",
         "options": [
@@ -169,23 +147,24 @@ const DIMENSIONS = [
         ]
       },
       {
-        "id": "B7",
-        "title": "Data protection and checking outputs in daily work",
-        "question": "In daily work, how do employees handle data and check GenAI outputs?",
+        "id": "B6",
+        "title": "Handling of company data in GenAI",
+        "question": "In daily work, how do employees handle the data they upload or share with GenAI tools?",
         "options": [
           {
-            "text": "It is unclear which data may be entered, and outputs are often used without checking."
+            "text": "It is unclear which data may be uploaded or shared with GenAI tools."
           },
           {
-            "text": "Each employee decides for themselves. Some are careful, others are not."
+            "text": "Each employee decides for themselves which data to upload or share.",
+            "example": "Example: One employee uploads a customer contract to get a summary, another never shares any company document."
           },
           {
-            "text": "Most employees know which data must not be entered and check outputs before using them.",
-            "example": "Example: Customer names are removed before text is pasted into a GenAI tool, and figures in a generated text are checked against the source."
+            "text": "Most employees know which data must not be uploaded or shared, and they follow this.",
+            "example": "Example: Customer names are removed before a text is pasted into a GenAI tool, and confidential files are not uploaded."
           },
           {
-            "text": "Checking is a fixed step in the work.",
-            "example": "Example: Every GenAI text that goes to a customer is read by a second person, or employees use a short checklist before sending."
+            "text": "Safe handling of data is a fixed step in the work.",
+            "example": "Example: Documents are always anonymised before upload, or every document has a label (public, internal, confidential) that shows whether it may be shared with GenAI."
           }
         ]
       }
@@ -196,29 +175,29 @@ const DIMENSIONS = [
     "name": "Technology and data",
     "questions": [
       {
-        "id": "B8",
-        "title": "Tools in use",
-        "question": "How do employees access GenAI tools for work?",
+        "id": "B7",
+        "title": "GenAI in work software",
+        "question": "Where do employees use GenAI in their daily work?",
         "options": [
           {
-            "text": "No GenAI tools are used for work."
+            "text": "GenAI is not used for work."
           },
           {
-            "text": "Employees use their own private accounts, free or paid, without company involvement.",
-            "example": "Example: An employee uses a GenAI tool with a private email address, either the free version or a subscription she pays for herself."
+            "text": "GenAI is a separate tool that employees open when they think of it.",
+            "example": "Example: An employee opens a GenAI tool in the browser and copies the answer into an email."
           },
           {
-            "text": "The company provides access to a GenAI tool, but simply hands it over as it is.",
-            "example": "Example: The company buys business accounts for a GenAI tool and gives them to employees, but the tool is not set up for the company and employees work with the standard version."
+            "text": "GenAI is available inside some of the software employees already work with.",
+            "example": "Example: A GenAI function in the email program or in the text editor."
           },
           {
-            "text": "The company has set up the GenAI tool for its own needs, and it is part of the standard IT equipment.",
-            "example": "Example: The tool is managed centrally by IT, settings are adjusted to the company (for example company login and data protection settings), new employees get access automatically and leavers lose it."
+            "text": "GenAI is built into the main software of the company and is used without leaving it.",
+            "example": "Example: GenAI functions are available in email, documents and the customer database, and employees use them as part of normal work steps."
           }
         ]
       },
       {
-        "id": "B9",
+        "id": "B8",
         "title": "Connection to company data",
         "question": "How does GenAI work with company information?",
         "options": [
@@ -246,9 +225,9 @@ const DIMENSIONS = [
     "name": "Processes and measurement",
     "questions": [
       {
-        "id": "B10",
-        "title": "GenAI in process descriptions",
-        "question": "Is GenAI use described in the company’s work processes?",
+        "id": "B9",
+        "title": "GenAI in work processes",
+        "question": "How far is GenAI part of the company’s work processes?",
         "options": [
           {
             "text": "Work processes are not documented."
@@ -261,13 +240,13 @@ const DIMENSIONS = [
             "example": "Example: A list of use cases such as “drafting offers” or “summarising meeting notes”, with the tasks where they apply."
           },
           {
-            "text": "GenAI steps are part of the official process descriptions.",
-            "example": "Example: The process description for preparing offers states which step is done with GenAI, which tool is used and who checks the result."
+            "text": "GenAI carries out defined process steps itself, and a person only controls and approves the result.",
+            "example": "Example: For every customer request, GenAI prepares the full draft offer, and the sales person only reviews it and sends it."
           }
         ]
       },
       {
-        "id": "B11",
+        "id": "B10",
         "title": "Reviewing the effects",
         "question": "Does the company check what GenAI use brings?",
         "options": [
