@@ -2,7 +2,7 @@
 // CONFIG: paste the URL of your Google Apps Script web app here
 // (it looks like https://script.google.com/macros/s/AKfy.../exec)
 // =====================================================================
-const APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzL8oGaoX2Ji-jcJ7mV7FNpBGf2X9o8lW-wqT_ewGJeSIgczO3h_zfN54oWcKxz3uOBTw/exec";
 
 const FORM_VERSION = "v1";
 
