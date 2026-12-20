@@ -1,4 +1,5 @@
 /**
+ * @OnlyCurrentDoc
  * GenAI maturity assessment: receives submissions from the website
  * and appends one row per submission to the Google Sheet this script
  * is bound to. No IP addresses or other technical data are stored.

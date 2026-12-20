@@ -57,7 +57,7 @@ You only need to do this once. It takes about 10 minutes.
 4. Click **Deploy**.
 5. Google asks you to authorise access. Click **Authorize access** and choose your Google account.
    - If you see "Google hasn't verified this app": click **Advanced**, then **Go to GenAI assessment (unsafe)**. This is normal for your own scripts: you are the developer.
-   - Click **Allow**. The script only gets access to this one spreadsheet.
+   - Click **Allow**. The script only gets access to the spreadsheet it is attached to (the `@OnlyCurrentDoc` line at the top of the code makes sure of that).
 6. You now see the **Web app URL**. It looks like `https://script.google.com/macros/s/AKfy.../exec`. Click **Copy**.
 
 Quick check: paste the URL into a new browser tab. You should see `{"status":"online"}`.
